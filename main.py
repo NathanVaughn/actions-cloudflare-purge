@@ -128,7 +128,7 @@ def main() -> None:
         print("Request:")
         print_blue(f"https://{conn.host}{url}")
         print("Headers:")
-        print_blue(json.dumps(headers, indent=4))
+        print_blue(json.dumps({**headers, "Authorization": "Bearer ***"}, indent=4))
         print("Payload:")
         print_blue(json.dumps(req_data, indent=4))
 
