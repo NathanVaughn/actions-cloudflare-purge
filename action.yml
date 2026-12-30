@@ -37,4 +37,18 @@ runs:
     steps:
       - name: "Purge Cloudflare Cache"
         shell: bash
-        run: ${{ inputs.python }} ${{ github.action_path }}/main.py --cf-zone="${{ inputs.cf_zone }}" --cf-auth="${{ inputs.cf_auth }}" --urls "${{ inputs.urls }}" --files "${{ inputs.files }}" --tags "${{ inputs.tags }}" --hosts "${{ inputs.hosts }}" --prefixes "${{ inputs.prefixes }}"
+        env:
+          ACTION_PYTHON: ${{ inputs.python }}
+          ACTION_PATH: ${{ github.action_path }}
+          CF_ZONE: ${{ inputs.cf_zone }}
+          CF_AUTH: ${{ inputs.cf_auth }}
+          URLS: ${{ inputs.urls }}
+          FILES: ${{ inputs.files }}
+          TAGS: ${{ inputs.tags }}
+          HOSTS: ${{ inputs.hosts }}
+          PREFIXES: ${{ inputs.prefixes }}
+        run: |
+          "$ACTION_PYTHON" "$ACTION_PATH/main.py" \
+            --cf-zone="$CF_ZONE" --cf-auth="$CF_AUTH" \
+            --urls "$URLS" --files "$FILES" --tags "$TAGS" \
+            --hosts "$HOSTS" --prefixes "$PREFIXES"
