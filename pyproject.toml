@@ -1,6 +1,6 @@
 [project]
     name            = "actions-cloudflare-purge"
-    version         = "4.0.0"
+    version         = "5.0.0"
     description     = "A GitHub Action to purge Cloudflare's cache of your site"
     readme          = "README.md"
     requires-python = ">=3.10"
