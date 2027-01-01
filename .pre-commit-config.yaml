@@ -26,4 +26,4 @@ repos:
 -   hooks:
     -   id: ty
     repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.115
+    rev: v1.5.0
